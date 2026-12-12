@@ -1,27 +1,29 @@
-/** Oak&Stone — colours sampled from the logo (_fb-pack/images/profile.jpg) */
+/** Oak&Stone — colours sampled from the logo file (_fb-pack/images/profile.jpg) */
 module.exports = {
   content: ['./*.html', './assets/js/*.js'],
   theme: {
     extend: {
       colors: {
-        // brand: the logo's ring and oak leaf (#0c2400 to #123600), lifted slightly so it reads on screen
-        forest: { DEFAULT: '#15300d', deep: '#0f2409', soft: '#1e3d14' },
-        // action: the green ampersand in "OAK&STONE" (#3c6000), brightened for white button text (4.9:1)
-        action: { DEFAULT: '#4a7a06', deep: '#3f6a05', hover: '#3c6304' },
-        // accent: the ampersand green as it reads on the dark forest ground
-        sprout: '#b9d27a',
-        // ink: the logo lettering (#0c1e00), tinted towards the brand green
-        ink: { DEFAULT: '#131b0c', soft: '#3a3f2f' },
-        // stone: the stone course and the sandstone background behind the logo (#e4d8cc, #302a1e)
-        stone: { DEFAULT: '#e6dccf', line: '#cfc2b1', mid: '#8b8172', ink: '#5d5446' },
-        // surface: warm off-white from the lightest part of the logo background (#f2e6db)
-        paper: { DEFAULT: '#f5efe6', light: '#fbf8f3' },
+        // ink / brand dark: the OAK&STONE lettering (#0d1d02), lifted a touch for screen
+        ink: { DEFAULT: '#16240e', soft: '#3d4434' },
+        // forest: the logo's outer ring and leaf shadow (#061d03 to #1c3410)
+        forest: { DEFAULT: '#1c3410', deep: '#122308' },
+        // action: the green ampersand (#3b6003). Buttons and links only (7.5:1 with white text)
+        action: { DEFAULT: '#3b6003', hover: '#2f4d02' },
+        // sprout: the ampersand green as it reads on dark grounds (links and numerals on granite/forest)
+        sprout: '#b3cd78',
+        // limestone: the lightest part of the logo's stone background (#f2e6db) — page surface
+        limestone: { DEFAULT: '#f1eadf', light: '#f8f4ed' },
+        // mortar: the logo's stone background (#d5c7b9 / #c9bcab) — the statement and reviews bands
+        mortar: { DEFAULT: '#dfd4c5', line: '#b1a595' },
+        // granite: the olive-grey of the logo's stone course (#585747), darkened for the services band
+        granite: { DEFAULT: '#3c3b31', deep: '#2c2b23' },
       },
       fontFamily: {
-        display: ['Marcellus', 'Georgia', 'serif'],
-        sans: ['"Work Sans Variable"', 'system-ui', 'sans-serif'],
+        display: ['Alegreya', 'Georgia', 'serif'],
+        sans: ['"Alegreya Sans"', 'system-ui', 'sans-serif'],
       },
-      maxWidth: { site: '1220px' },
+      maxWidth: { site: '1232px' },
       transitionTimingFunction: { out: 'cubic-bezier(0.22, 1, 0.36, 1)' },
     },
   },
