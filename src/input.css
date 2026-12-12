@@ -1,0 +1,141 @@
+@font-face {
+  font-family: 'Marcellus';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/marcellus-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Work Sans Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/work-sans-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --gutter: clamp(20px, 5vw, 64px);
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper font-sans text-ink antialiased; font-size: 1.0625rem; line-height: 1.6; }
+  @media (min-width: 768px) { body { font-size: 1.125rem; } }
+  h1, h2, h3 { @apply font-display font-normal; letter-spacing: -0.01em; }
+  ::selection { background: #b9d27a; color: #131b0c; }
+  :focus-visible { outline: 3px solid #4a7a06; outline-offset: 3px; border-radius: 4px; }
+  .on-dark :focus-visible { outline-color: #b9d27a; }
+  img { max-width: 100%; height: auto; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site; padding-inline: var(--gutter); }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[3px] px-6 font-sans text-[1rem] font-semibold no-underline;
+    transition: transform 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(0.98); transition-duration: 80ms; }
+  .btn-action { @apply bg-action text-paper-light; box-shadow: 0 1px 0 rgba(15, 36, 9, 0.25); }
+  .btn-action:hover { @apply bg-action-hover; box-shadow: 0 8px 18px -10px rgba(15, 36, 9, 0.7); }
+  .btn-ghost { @apply border border-paper/60 text-paper-light; background: rgba(15, 36, 9, 0.18); }
+  .btn-ghost:hover { @apply border-paper-light; background: rgba(15, 36, 9, 0.4); }
+  .btn-line { @apply border border-ink/25 text-ink; }
+  .btn-line:hover { @apply border-ink/60 bg-paper-light; }
+
+  .link { @apply font-medium text-action-deep underline decoration-1 underline-offset-4; text-decoration-color: rgba(63, 106, 5, 0.4); transition: text-decoration-color 160ms var(--ease); }
+  .link:hover { text-decoration-color: currentColor; }
+  .on-dark .link { @apply text-sprout; text-decoration-color: rgba(185, 210, 122, 0.45); }
+  .on-dark .link:hover { text-decoration-color: currentColor; }
+
+  .nav-link { @apply relative py-2 text-[0.98rem] font-medium text-ink-soft no-underline; transition: color 160ms var(--ease); }
+  .nav-link::after { content: ''; @apply absolute bottom-0.5 left-0 h-px w-full bg-action; transform: scaleX(0); transform-origin: left; transition: transform 200ms var(--ease); }
+  .nav-link:hover, .nav-link[aria-current='true'] { @apply text-ink; }
+  .nav-link:hover::after, .nav-link[aria-current='true']::after { transform: scaleX(1); }
+
+  /* Hero */
+  .hero-shade {
+    background:
+      linear-gradient(180deg, rgba(15, 36, 9, 0.42) 0%, rgba(15, 36, 9, 0.18) 30%, rgba(15, 36, 9, 0.62) 58%, rgba(13, 28, 8, 0.9) 100%);
+  }
+  @media (min-width: 1024px) {
+    .hero-shade {
+      background:
+        linear-gradient(90deg, rgba(13, 28, 8, 0.72) 0%, rgba(13, 28, 8, 0.25) 60%, rgba(13, 28, 8, 0) 100%),
+        linear-gradient(180deg, rgba(15, 36, 9, 0.4) 0%, rgba(15, 36, 9, 0.12) 35%, rgba(13, 28, 8, 0.86) 100%);
+    }
+  }
+  .hero-photo { transform-origin: 60% 40%; }
+
+  /* Entrance (only when JS adds .js and motion is allowed) */
+  .js .rise { opacity: 0; transform: translateY(14px); }
+  .js .is-in .rise, .js .rise.is-in { opacity: 1; transform: none; transition: opacity 700ms var(--ease), transform 800ms var(--ease); }
+  .js .reveal { opacity: 0; transform: translateY(12px); }
+  .js .reveal.is-in { opacity: 1; transform: none; transition: opacity 380ms var(--ease), transform 380ms var(--ease); }
+
+  /* Services tabs */
+  .tab {
+    @apply relative flex min-h-[56px] items-center gap-2.5 whitespace-nowrap px-3 text-left font-display text-[1.15rem] text-ink-soft sm:gap-3 sm:px-6 sm:text-[1.5rem];
+    transition: color 180ms var(--ease);
+  }
+  .tab::after { content: ''; @apply absolute inset-x-0 -bottom-px h-[3px] bg-action; transform: scaleX(0); transition: transform 260ms var(--ease); }
+  .tab[aria-selected='true'] { @apply text-ink; }
+  .tab[aria-selected='true']::after { transform: scaleX(1); }
+  .tab:hover { @apply text-ink; }
+  .panel[hidden] { display: none; }
+  .js .panel.is-entering .svc { opacity: 0; transform: translateY(10px); }
+  .svc { transition: opacity 360ms var(--ease), transform 360ms var(--ease); }
+
+  /* Line drawings (2px, brand style) */
+  .draw path, .draw line, .draw polyline { stroke-dasharray: var(--len, 1200); stroke-dashoffset: 0; }
+  .js .draw:not(.is-drawn) .d { stroke-dashoffset: var(--len, 1200); }
+  .js .draw.is-drawn .d { transition: stroke-dashoffset 1400ms var(--ease); transition-delay: var(--dl, 0ms); }
+  .js .draw:not(.is-drawn) .stone { opacity: 0; transform: translateY(-14px); }
+  .js .draw.is-drawn .stone { transition: opacity 300ms var(--ease), transform 520ms var(--ease); transition-delay: var(--dl, 0ms); }
+  .js .draw:not(.is-drawn) .fade { opacity: 0; }
+  .js .draw.is-drawn .fade { transition: opacity 600ms var(--ease); transition-delay: var(--dl, 0ms); }
+  .draw .stone { fill: #ece3d7; }
+  .leaf-sway { transform-origin: 18% 82%; }
+
+  /* Gallery */
+  .shot { @apply relative block overflow-hidden rounded-[3px] bg-stone; }
+  .shot img { @apply h-full w-full object-cover; transition: transform 600ms var(--ease); }
+  .shot:hover img { transform: scale(1.035); }
+  .shot figcaption { @apply pointer-events-none absolute inset-x-0 bottom-0 p-3 text-[0.9rem] font-medium text-paper-light sm:p-4; background: linear-gradient(0deg, rgba(13, 28, 8, 0.78), rgba(13, 28, 8, 0)); }
+
+  /* Lightbox */
+  .lb { @apply fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-10; background: rgba(13, 22, 8, 0.94); opacity: 0; visibility: hidden; transition: opacity 220ms var(--ease), visibility 0s linear 220ms; }
+  .lb.is-open { opacity: 1; visibility: visible; transition: opacity 220ms var(--ease); }
+  .lb img { max-height: calc(100svh - 150px); width: auto; transform: scale(0.98); transition: transform 260ms var(--ease), opacity 200ms var(--ease); }
+  .lb.is-open img { transform: none; }
+  .lb-btn { @apply grid h-12 w-12 place-items-center rounded-full border border-paper/30 text-paper-light; transition: background-color 160ms var(--ease), transform 160ms var(--ease); }
+  .lb-btn:hover { background: rgba(245, 239, 230, 0.12); }
+  .lb-btn:active { transform: scale(0.94); }
+
+  /* Form */
+  .field { @apply block w-full rounded-[3px] border border-stone-line bg-paper-light px-4 py-3 text-[1rem] text-ink; min-height: 50px; transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease); }
+  .field:hover { @apply border-stone-mid; }
+  .field:focus { @apply border-action outline-none; box-shadow: 0 0 0 3px rgba(74, 122, 6, 0.22); }
+  .field[aria-invalid='true'] { border-color: #a33a1c; box-shadow: 0 0 0 3px rgba(163, 58, 28, 0.15); }
+  .err { @apply mt-1.5 hidden text-[0.9rem] font-medium; color: #9a3519; }
+  .field[aria-invalid='true'] + .err { display: block; }
+  .label { @apply mb-1.5 block text-[0.95rem] font-semibold text-ink; }
+
+  /* Mobile menu */
+  .menu { opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 200ms var(--ease), transform 240ms var(--ease), visibility 0s linear 240ms; }
+  .menu.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity 200ms var(--ease), transform 240ms var(--ease); }
+
+  .header-scrolled { box-shadow: 0 1px 0 rgba(19, 27, 12, 0.08), 0 10px 30px -22px rgba(19, 27, 12, 0.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js .rise, .js .reveal { opacity: 1 !important; transform: none !important; }
+  .js .draw .d { stroke-dashoffset: 0 !important; }
+  .js .draw .stone, .js .draw .fade { opacity: 1 !important; transform: none !important; }
+}
