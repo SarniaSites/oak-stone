@@ -1,27 +1,28 @@
-/** Oak&Stone — colours sampled from the logo file (_fb-pack/images/profile.jpg) */
+/** Oak&Stone — every colour sampled from the logo (_fb-pack/images/profile.jpg).
+ *  The Facebook banner is a generated illustration, so nothing is taken from it. */
 module.exports = {
   content: ['./*.html', './assets/js/*.js'],
   theme: {
     extend: {
       colors: {
-        // ink / brand dark: the OAK&STONE lettering (#0d1d02), lifted a touch for screen
-        ink: { DEFAULT: '#16240e', soft: '#3d4434' },
-        // forest: the logo's outer ring and leaf shadow (#061d03 to #1c3410)
-        forest: { DEFAULT: '#1c3410', deep: '#122308' },
-        // action: the green ampersand (#3b6003). Buttons and links only (7.5:1 with white text)
-        action: { DEFAULT: '#3b6003', hover: '#2f4d02' },
-        // sprout: the ampersand green as it reads on dark grounds (links and numerals on granite/forest)
-        sprout: '#b3cd78',
-        // limestone: the lightest part of the logo's stone background (#f2e6db) — page surface
-        limestone: { DEFAULT: '#f1eadf', light: '#f8f4ed' },
-        // mortar: the logo's stone background (#d5c7b9 / #c9bcab) — the statement and reviews bands
-        mortar: { DEFAULT: '#dfd4c5', line: '#b1a595' },
-        // granite: the olive-grey of the logo's stone course (#585747), darkened for the services band
-        granite: { DEFAULT: '#3c3b31', deep: '#2c2b23' },
+        // ink: the OAK&STONE lettering (#0d1a04), lifted a touch for screen text
+        ink: { DEFAULT: '#15210c', soft: '#45473a' },
+        // brand: the emblem's outer ring (#1c3410), used for the services band and footer
+        forest: { DEFAULT: '#1c3410', deep: '#111f09' },
+        // action: the green ampersand (#3b6003). Buttons and links only (7.4:1 with limestone text)
+        action: { DEFAULT: '#3b6003', hover: '#2e4b02' },
+        // action on dark grounds: the oak leaf's highlight green, so the same "tap me" hue reads on forest
+        sprout: { DEFAULT: '#b5cf7a', hover: '#c7dc96' },
+        // surface: the lightest stone in the logo background (#f2e6db), warmed
+        limestone: { DEFAULT: '#f3ece2', light: '#f9f5ef' },
+        // supporting: the logo's stone background (#d5c7b9) and its mortar lines (#b7a998)
+        stone: { DEFAULT: '#ddd1c3', line: '#b7a998' },
+        // accent: the olive-grey stone course in the emblem (#585747) — drawn lines and stone outlines
+        olive: '#585747',
       },
       fontFamily: {
-        display: ['Alegreya', 'Georgia', 'serif'],
-        sans: ['"Alegreya Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Zilla Slab"', 'Rockwell', 'Georgia', 'serif'],
+        sans: ['"Work Sans Variable"', 'system-ui', 'sans-serif'],
       },
       maxWidth: { site: '1232px' },
       transitionTimingFunction: { out: 'cubic-bezier(0.22, 1, 0.36, 1)' },
